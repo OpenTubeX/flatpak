@@ -179,8 +179,10 @@ jobs:
           sudo apt-get install -y -qq xmlstarlet
 
           appstream_version="$VERSION"
+          release_type=development
           if [[ "$CHANNEL" == stable ]]; then
             appstream_version="${VERSION}-beta"
+            release_type=stable
           fi
 
           xmlstarlet ed -L \
@@ -188,6 +190,7 @@ jobs:
             -s "/component/releases" -t elem -n release -v "" \
             -i "/component/releases/release[1]" -t attr -n version -v "${appstream_version}" \
             -i "/component/releases/release[1]" -t attr -n date -v "${PUBLISHED_AT}" \
+            -i "/component/releases/release[1]" -t attr -n type -v "${release_type}" \
             -s "/component/releases/release[1]" -t elem -n url -v "" \
             -i "/component/releases/release[1]/url" -t attr -n type -v details \
             -s "/component/releases/release[1]/url" -t text -n "" \

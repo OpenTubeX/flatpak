@@ -36,7 +36,7 @@
   <url type="homepage">https://opentubex.org/</url>
   <url type="bugtracker">https://github.com/OpenTubeX/OpenTubeX/issues</url>
   <url type="vcs-browser">https://github.com/OpenTubeX/OpenTubeX</url>
-  <url type="translate">https://weblate.opentubex.org/engage/opentubex/</url>
+  <url type="translate">https://github.com/OpenTubeX/OpenTubeX#-localization</url>
   <url type="donation">https://github.com/sponsors/D3SOX</url>
   <project_license>AGPL-3.0-or-later</project_license>
   <developer id="org.opentubex">
