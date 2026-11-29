@@ -97,7 +97,7 @@
     <display_length compare="ge">360</display_length>
   </requires>
   <releases>
-    <release version="0.38.2-beta" date="2026-11-25">
+    <release version="0.38.2-beta" date="2026-11-25" type="stable">
       <url type="details">https://github.com/OpenTubeX/OpenTubeX/releases/tag/v0.38.2-beta</url>
       <description>
         <p>Highlights</p>
