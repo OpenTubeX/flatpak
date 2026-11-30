@@ -10,6 +10,8 @@ finish-args:
   - --require-version=1.16.0
   - --device=dri
   - --device=input
+  # Chromium recognizes gamepads by their udev properties.
+  - --filesystem=/run/udev:ro
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
