@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTubeX Flatpak</title>
   <meta name="description" content="Install OpenTubeX on Linux from its official Flatpak repository.">
+  <link rel="canonical" href="https://flatpak.opentubex.org/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTubeX">
+  <meta property="og:url" content="https://flatpak.opentubex.org/">
   <meta property="og:title" content="OpenTubeX Flatpak">
   <meta property="og:description" content="Sandboxed desktop packages and nightly builds">
   <meta property="og:image" content="https://flatpak.opentubex.org/og.png">
@@ -13,55 +21,159 @@
   <meta name="twitter:title" content="OpenTubeX Flatpak">
   <meta name="twitter:description" content="Sandboxed desktop packages and nightly builds">
   <meta name="twitter:image" content="https://flatpak.opentubex.org/og.png">
-  <title>OpenTubeX Flatpak</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
-  <script src="/code-blocks.js" defer></script>
+  <script src="/site.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1 id="opentubex-flatpak">OpenTubeX Flatpak</h1>
-    <p>
-      Flatpak packages for
-      <a href="https://opentubex.org/">OpenTubeX</a>.
-    </p>
+  <div class="page-bg" aria-hidden="true"></div>
 
-    <h2 id="install">Install</h2>
-    <p>Add the remotes once. OpenTubeX uses its runtime from Flathub:</p>
-    <div class="card">
-      <pre><code class="language-shell">flatpak remote-add --if-not-exists flathub \
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="https://opentubex.org/">
+        <img src="/mark.svg" alt="" width="30" height="30">
+        <span>OpenTubeX</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="https://opentubex.org/downloads/"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg><span class="nav__label">Downloads</span></a>
+        <a href="https://opentubex.org/docs/"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg><span class="nav__label">Docs</span></a>
+        <a href="https://opentubex.org/changelog/"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></g></svg><span class="nav__label">Changelog</span></a>
+        <a class="nav__icon-link" href="https://github.com/OpenTubeX/flatpak" aria-label="Source on GitHub" title="Source on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero__signal" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(980 160)">
+          <path class="wave wave--b" d="M-460 20 Q-300 -50 -140 20 T180 20 T460 20"/>
+          <path class="wave wave--a" d="M-500 50 Q-320 -20 -140 50 T220 50 T500 50"/>
+          <path class="wave wave--b" d="M-380 -30 Q-250 -90 -120 -30 T140 -30 T380 -30"/>
+          <path class="wave wave--a" d="M-300 -70 Q-190 -120 -80 -70 T140 -70 T300 -70"/>
+          <g fill="#f34132">
+            <circle cx="-140" cy="20" r="3" opacity="0.65"/>
+            <circle cx="0" cy="-30" r="2.5" opacity="0.45"/>
+            <circle cx="140" cy="20" r="3" opacity="0.65"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="page-hero__mesh" aria-hidden="true"></div>
+    <div class="page-hero__content">
+      <p class="eyebrow">Linux</p>
+      <h1><span class="page-hero__icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c-.556 0-1.111.144-1.61.432l-7.603 4.39a3.22 3.22 0 0 0-1.61 2.788v8.78c0 1.151.612 2.212 1.61 2.788l7.603 4.39a3.22 3.22 0 0 0 3.22 0l7.603-4.39a3.22 3.22 0 0 0 1.61-2.788V7.61a3.22 3.22 0 0 0-1.61-2.788L13.61.432A3.2 3.2 0 0 0 12 0m0 2.358c.15 0 .299.039.431.115l7.604 4.39c.132.077.24.187.315.316L12 12v9.642a.86.86 0 0 1-.431-.116l-7.604-4.39a.87.87 0 0 1-.431-.746V7.61c0-.153.041-.302.116-.43L12 12Z"/></svg></span>OpenTubeX Flatpak</h1>
+      <p class="page-hero__lede">Signed Flatpak builds of OpenTubeX. Add the remote once, and your software store keeps OpenTubeX up to date.</p>
+      <ul class="facts">
+          <li><span>x86_64 and aarch64</span></li>
+          <li><span>Stable and nightly branches</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <main class="content">
+      <section aria-labelledby="install">
+        <h2 id="install">Install</h2>
+        <p>Add the remotes once. OpenTubeX uses its runtime from Flathub:</p>
+        <div class="card">
+          <pre><code class="language-shell">flatpak remote-add --if-not-exists flathub \
   https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --if-not-exists opentubex \
   https://flatpak.opentubex.org/opentubex.flatpakrepo
-
 flatpak install opentubex org.opentubex.OpenTubeX</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="nightly-builds">
+        <h2 id="nightly-builds">Nightly builds</h2>
+        <p>Install the opt-in development branch from the same remote:</p>
+        <div class="card">
+          <pre><code class="language-shell">flatpak install opentubex org.opentubex.OpenTubeX//nightly</code></pre>
+        </div>
+        <p>
+          Both branches share the same settings and data. To launch stable releases
+          again, make the stable branch current, then remove the nightly branch:
+        </p>
+        <div class="card">
+          <pre><code class="language-shell">flatpak make-current org.opentubex.OpenTubeX stable
+flatpak uninstall org.opentubex.OpenTubeX//nightly</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="update">
+        <h2 id="update">Update</h2>
+        <p>Software stores such as GNOME Software and KDE Discover install updates from the remote. To update from a terminal:</p>
+        <div class="card">
+          <pre><code class="language-shell">flatpak update org.opentubex.OpenTubeX</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="offline-bundles">
+        <h2 id="offline-bundles">Offline bundles</h2>
+        <p>
+          You can also download <code>.flatpak</code> bundle files from
+          <a href="https://github.com/OpenTubeX/flatpak/releases">GitHub Releases</a>
+          and run <code>flatpak install ./org.opentubex.OpenTubeX-*.flatpak</code>.
+          Bundle installs are not tied to this remote, so they do not receive
+          <code>flatpak update</code> or updates through your software store.
+        </p>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <nav aria-labelledby="toc-heading">
+        <h2 id="toc-heading">On this page</h2>
+        <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#nightly-builds">Nightly builds</a></li>
+            <li><a href="#update">Update</a></li>
+            <li><a href="#offline-bundles">Offline bundles</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="more-heading">
+        <h2 id="more-heading">More</h2>
+        <ul>
+          <li><a href="https://opentubex.org/downloads/"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg>Other downloads</a></li>
+          <li><a href="https://opentubex.org/docs/installing/#linux"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg>Installation guide</a></li>
+          <li><a href="https://github.com/OpenTubeX/flatpak"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Repository source</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__about">
+        <a class="site-footer__brand" href="https://opentubex.org/">
+          <img src="/mark.svg" alt="" width="28" height="28">
+          OpenTubeX
+        </a>
+        <p>Privacy-first YouTube client</p>
+      </div>
+      <div class="site-footer__links">
+        <nav aria-labelledby="footer-repository">
+          <h2 id="footer-repository">This repository</h2>
+          <ul>
+            <li><a href="https://github.com/OpenTubeX/flatpak">Source and maintainer documentation</a></li>
+            <li><a href="https://github.com/OpenTubeX/flatpak/releases">GitHub Releases</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-opentubex">
+          <h2 id="footer-opentubex">OpenTubeX</h2>
+          <ul>
+            <li><a href="https://opentubex.org/">Website</a></li>
+            <li><a href="https://opentubex.org/docs/installing/#linux">Installation guide</a></li>
+            <li><a href="https://opentubex.org/donate/">Donate</a></li>
+            <li><a href="https://opentubex.org/privacy/">Privacy policy</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-
-    <h2 id="nightly-builds">Nightly builds</h2>
-    <p>Install the opt-in development branch from the same remote:</p>
-    <div class="card">
-      <pre><code class="language-shell">flatpak install opentubex org.opentubex.OpenTubeX//nightly</code></pre>
-    </div>
-
-    <h2 id="update">Update</h2>
-    <div class="card">
-      <pre><code class="language-shell">flatpak update org.opentubex.OpenTubeX</code></pre>
-    </div>
-
-    <h2 id="offline-bundles">Offline bundles</h2>
-    <p>
-      You can also download <code>.flatpak</code> bundle files from
-      <a href="https://github.com/OpenTubeX/flatpak/releases">GitHub Releases</a>
-      and run <code>flatpak install ./org.opentubex.OpenTubeX-*.flatpak</code>.
-      Bundle installs are not tied to this remote, so they do not receive
-      <code>flatpak update</code> or updates through your software store
-      (for example Discover on KDE).
-    </p>
-
-    <p>
-      <a href="https://github.com/OpenTubeX/flatpak">Repository source and maintainer documentation</a>
-    </p>
-  </main>
+  </footer>
 </body>
 </html>
