@@ -7,6 +7,11 @@ on:
         description: 'OpenTubeX release tag (e.g. v0.25.5-beta). Leave empty for latest.'
         required: false
         type: string
+      pages_only:
+        description: Only redeploy the published repository with the current landing page, without building or publishing a release.
+        required: false
+        type: boolean
+        default: false
   repository_dispatch:
     types: [opentubex-release, opentubex-nightly]
 
@@ -49,6 +54,7 @@ jobs:
 
   prepare:
     name: Prepare manifest
+    if: ${{ !inputs.pages_only }}
     runs-on: ubuntu-latest
 
     permissions:
@@ -433,6 +439,8 @@ jobs:
   publish-repo:
     name: Publish OSTree remote
     needs: [prepare, build, build-version]
+    # A Pages-only run skips the build jobs and republishes the live builds.
+    if: ${{ !cancelled() && needs.build-version.result == 'success' && (inputs.pages_only || needs.build.result == 'success') }}
     runs-on: ubuntu-latest
 
     # Each run restores the live repository and deploys it again, so runs must
@@ -475,18 +483,21 @@ jobs:
           ostree remote delete --repo=site/repo published
 
       - name: Download x86_64 build directory
+        if: ${{ !inputs.pages_only }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-dir-x86_64
           path: build-dir-x86_64
 
       - name: Download aarch64 build directory
+        if: ${{ !inputs.pages_only }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-dir-aarch64
           path: build-dir-aarch64
 
       - name: Extract build directories
+        if: ${{ !inputs.pages_only }}
         run: |
           set -euo pipefail
           tar -xpf build-dir-x86_64/build-dir-x86_64.tar
@@ -506,7 +517,11 @@ jobs:
           FLATPAK_GPG_FINGERPRINT: FCB58AF1F41F6E3157A6496438960E78A4EE5B9C
         run: |
           set -euo pipefail
-          channels=("$CHANNEL")
+          # A Pages-only run exports nothing, so every branch keeps its published build.
+          channels=()
+          if [[ -n "$CHANNEL" ]]; then
+            channels+=("$CHANNEL")
+          fi
           if [[ "$CHANNEL" == stable ]]; then
             channels+=(nightly)
           fi
