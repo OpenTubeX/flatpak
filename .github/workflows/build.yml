@@ -212,7 +212,10 @@ jobs:
           set -euo pipefail
 
           gh api "repos/OpenTubeX/OpenTubeX/releases/tags/${TAG}" --jq .body > "${RUNNER_TEMP}/release-notes.md"
-          node opentubex/_scripts/storeReleaseNotes.mjs appstream "${RUNNER_TEMP}/release-notes.md" > "${RUNNER_TEMP}/release-notes.xml"
+          # Releases up to v0.38.6-beta keep this helper in _scripts itself.
+          release_scripts=opentubex/_scripts/release
+          [[ -f "${release_scripts}/storeReleaseNotes.mjs" ]] || release_scripts=opentubex/_scripts
+          node "${release_scripts}/storeReleaseNotes.mjs" appstream "${RUNNER_TEMP}/release-notes.md" > "${RUNNER_TEMP}/release-notes.xml"
           python3 - org.opentubex.OpenTubeX.metainfo.xml "${RUNNER_TEMP}/release-notes.xml" <<'EOF'
           import sys
           from pathlib import Path
@@ -232,7 +235,10 @@ jobs:
           STABLE_METADATA_TAG: ${{ steps.stable-metadata.outputs.tag }}
         run: |
           set -euo pipefail
-          node opentubex/_scripts/syncAppStreamScreenshots.mjs \
+          # Releases up to v0.38.6-beta keep this helper in _scripts itself.
+          linux_scripts=opentubex/_scripts/linux
+          [[ -f "${linux_scripts}/syncAppStreamScreenshots.mjs" ]] || linux_scripts=opentubex/_scripts
+          node "${linux_scripts}/syncAppStreamScreenshots.mjs" \
             org.opentubex.OpenTubeX.metainfo.xml \
             "$STABLE_METADATA_TAG"
 
