@@ -36,15 +36,15 @@ modules:
       - type: file
         only-arches:
           - x86_64
-        url: https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.0-beta/opentubex-0.39.0-beta-linux-x64-portable.zip
-        sha256: 3929e394ca9679f8051dfce8b0836fdeecbce001265d6cdae57ac160ba811f4c
+        url: https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.1-beta/opentubex-0.39.1-beta-linux-x64-portable.zip
+        sha256: 2f55d6f98c425a39b4a77b4fe7b50d7d6fa97ba103b848f6136eb624f48a78ae
       - type: file
         only-arches:
           - aarch64
-        url: https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.0-beta/opentubex-0.39.0-beta-linux-arm64-portable.zip
-        sha256: 254e5d8770e026cf3eb214043663c5d8f51d188e7dcacb543de1caec9a79caf1
+        url: https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.1-beta/opentubex-0.39.1-beta-linux-arm64-portable.zip
+        sha256: fd20cdda8bb77dbd231e38cd8677f0008c8cd72e0fe01552964d00a3d21f16f1
       - type: file
-        url: https://raw.githubusercontent.com/OpenTubeX/OpenTubeX/v0.39.0-beta/_icons/icon.svg
+        url: https://raw.githubusercontent.com/OpenTubeX/OpenTubeX/v0.39.1-beta/_icons/icon.svg
         sha256: 887200bb2efa01d5e389f817b7310faed59a2b7716b97382627f7d8fd03692b5
       - type: file
         path: run.sh
