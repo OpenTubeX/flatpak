@@ -18,6 +18,10 @@ finish-args:
   - --socket=pulseaudio
   - --share=network
   - --filesystem=xdg-download
+  # Files dropped from file managers without the file transfer portal, and
+  # subtitles beside files that the portal passes one by one.
+  - --filesystem=xdg-music:ro
+  - --filesystem=xdg-videos:ro
   - --own-name=org.mpris.MediaPlayer2.opentubex.*
   - --talk-name=org.freedesktop.PowerManagement
   - --talk-name=org.freedesktop.ScreenSaver
